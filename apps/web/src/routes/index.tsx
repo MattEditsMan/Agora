@@ -35,12 +35,13 @@ const Home = () => {
 };
 
 export const Route = createFileRoute("/")({
-  beforeLoad: ({ context }) => {
-    const to = context.landingPath();
-
-    if (to !== undefined && to !== "" && to !== "/") {
+  beforeLoad: async () => {
+    const signedIn = await fetch("/api/auth/me", { credentials: "include" })
+      .then((res) => res.ok)
+      .catch(() => false);
+    if (signedIn) {
       // oxlint-disable-next-line typescript/only-throw-error -- TanStack Router's redirect is thrown, by design
-      throw redirect({ href: to });
+      throw redirect({ href: "/app" });
     }
   },
   component: Home,

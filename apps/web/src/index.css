@@ -1,5 +1,37 @@
 @import "tailwindcss";
 
+@theme {
+  --color-piazza-50: #faf6f1;
+  --color-piazza-100: #f3eadf;
+  --color-piazza-200: #e8dbcd;
+  --color-piazza-300: #d8c3ac;
+  --color-piazza-400: #c2a381;
+  --color-piazza-500: #a98763;
+  --color-piazza-600: #8c6c4d;
+  --color-piazza-700: #6f553e;
+  --color-piazza-800: #574534;
+  --color-piazza-900: #45372c;
+
+  --color-terracotta-50: #fdf3ef;
+  --color-terracotta-100: #fbe3d9;
+  --color-terracotta-200: #f7c6b2;
+  --color-terracotta-300: #f0a184;
+  --color-terracotta-400: #e67e5c;
+  --color-terracotta-500: #d95f38;
+  --color-terracotta-600: #c4552d;
+  --color-terracotta-700: #a04125;
+  --color-terracotta-800: #803521;
+  --color-terracotta-900: #682e1f;
+
+  --color-notte-50: #f4f4f2;
+  --color-notte-500: #4a4642;
+  --color-notte-700: #332f2c;
+  --color-notte-800: #262320;
+  --color-notte-900: #1b1917;
+
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
 @layer base {
   html,
   body {
@@ -7,7 +39,36 @@
   }
 
   body {
-    @apply antialiased;
+    @apply antialiased bg-piazza-50 text-notte-800;
+  }
+}
+
+.serif {
+  font-family: var(--font-display);
+}
+
+.ago-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-piazza-300) transparent;
+}
+
+.ago-bubble {
+  box-shadow: 0 1px 2px rgb(69 55 46 / 0.06);
+}
+
+.ago-speaks {
+  animation: ago-ring 1.6s ease-out infinite;
+}
+
+@keyframes ago-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(196 85 45 / 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgb(196 85 45 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(196 85 45 / 0);
   }
 }
 
@@ -17,7 +78,8 @@
  */
 @media (prefers-reduced-motion: reduce) {
   .animate-pulse,
-  .animate-spin {
+  .animate-spin,
+  .ago-speaks {
     animation: none;
   }
 }
